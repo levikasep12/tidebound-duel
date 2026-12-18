@@ -1,0 +1,72 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:#06121e;color:#f3e9d2;overflow:hidden;height:100vh}
+#sea{position:fixed;inset:0;background:
+ radial-gradient(900px 500px at 50% -10%,#1d4e63 0%,transparent 60%),
+ radial-gradient(700px 420px at 85% 110%,#123a4d 0%,transparent 55%),
+ linear-gradient(180deg,#0a2233 0%,#06121e 55%,#040c14 100%)}
+#sea::after{content:"";position:absolute;inset:0;opacity:.35;
+ background:repeating-radial-gradient(ellipse 120px 18px at 20% 88%,transparent 0 14px,rgba(140,210,220,.14) 15px 16px,transparent 17px 34px),
+ repeating-radial-gradient(ellipse 160px 22px at 78% 94%,transparent 0 18px,rgba(140,210,220,.10) 19px 20px,transparent 21px 42px)}
+#app{position:relative;height:100vh;display:flex;flex-direction:column;align-items:center;padding:12px 24px}
+h1{font-size:64px;letter-spacing:6px;font-weight:normal;color:#ffd98a;text-shadow:0 0 34px rgba(255,190,80,.45),0 3px 0 #7a4d12}
+.sub{font-style:italic;color:#bcd8dd;font-size:19px;margin-top:6px}
+.btn{font-family:inherit;font-size:20px;letter-spacing:2px;background:linear-gradient(180deg,#e8b558,#b97f27);color:#2a1a04;
+ border:2px solid #ffe2a3;border-radius:999px;padding:13px 42px;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.5),0 0 22px rgba(255,190,80,.35)}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.45;cursor:default}
+.title-wrap{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.rules{max-width:640px;background:rgba(8,28,42,.72);border:1px solid rgba(255,217,138,.35);border-radius:16px;padding:18px 26px;
+ font-size:16.5px;line-height:1.55;color:#e6dcc2;text-align:left}
+.rules b{color:#ffd98a}
+.suits-row{font-size:30px;letter-spacing:18px}
+.topbar{width:100%;max-width:1180px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:24px;letter-spacing:4px;color:#ffd98a}
+.turn{font-size:16px;color:#bcd8dd;font-style:italic}
+.fighter{width:100%;max-width:1180px;display:flex;align-items:center;gap:18px;margin-top:10px}
+.avatar{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;flex:none;
+ background:radial-gradient(circle at 35% 30%,#2c5f78,#0d2c3f);border:3px solid rgba(255,217,138,.65);box-shadow:0 0 24px rgba(90,180,200,.35)}
+.avatar.keeper{background:radial-gradient(circle at 35% 30%,#5a3a63,#241232);border-color:rgba(220,170,255,.6);box-shadow:0 0 24px rgba(180,120,255,.3)}
+.who{flex:1}
+.who .name{font-size:22px;letter-spacing:2px}
+.who .intent{font-size:15px;color:#f0c9a0;font-style:italic;min-height:20px}
+.bar{height:20px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);border-radius:999px;overflow:hidden;margin-top:5px;position:relative}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#d94f4f,#f08a4b);transition:width .5s}
+.bar.hero>i{background:linear-gradient(90deg,#3fae7a,#a8d94e)}
+.bar span{position:absolute;inset:0;text-align:center;font-size:14px;line-height:20px;color:#fff;text-shadow:0 1px 2px #000}
+.shield{font-size:19px;color:#a8d8f0;min-width:86px;text-align:center}
+.table{flex:1;width:100%;max-width:1180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.played{display:flex;gap:16px;min-height:150px;align-items:center}
+.log{font-size:17px;font-style:italic;color:#d9e8ea;min-height:24px;text-align:center}
+.hand{display:flex;gap:14px;justify-content:center;align-items:flex-end;padding-bottom:6px}
+.card{width:140px;height:184px;border-radius:14px;padding:10px;position:relative;cursor:pointer;flex:none;
+ background:linear-gradient(165deg,#fdf6e0,#e8d9ae);color:#2a2113;border:3px solid #8a6a2f;
+ box-shadow:0 10px 24px rgba(0,0,0,.55);transition:transform .16s,box-shadow .16s;text-align:left;font-family:inherit}
+.card:hover:not(:disabled){transform:translateY(-16px) rotate(-1deg);box-shadow:0 22px 34px rgba(0,0,0,.6),0 0 22px rgba(255,210,110,.5)}
+.card:disabled{cursor:default;filter:saturate(.55) brightness(.82)}
+.card .cost{position:absolute;top:-12px;left:-12px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fd4e8,#1d6e8c);
+ color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;border:2px solid #dff6ff;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.card .suit{font-size:40px;text-align:center;margin-top:8px}
+.card .cname{font-size:17px;font-weight:bold;text-align:center;line-height:1.15;min-height:40px}
+.card .ctext{font-size:14.5px;text-align:center;line-height:1.35;color:#4a3a1c;padding:0 14px}
+.card .pow{position:absolute;bottom:8px;right:12px;font-size:24px;font-weight:bold}
+.card .key{position:absolute;bottom:10px;left:12px;font-size:13px;color:#8a6a2f;border:1px solid #b99b57;border-radius:5px;padding:0 6px}
+.card.tide{border-color:#1d6e8c}.card.tide .suit{color:#1d6e8c}
+.card.ember{border-color:#b0401f}.card.ember .suit{color:#c24a1e}
+.card.leaf{border-color:#3f7a34}.card.leaf .suit{color:#3f7a34}
+.card.stone{border-color:#5c4a7a}.card.stone .suit{color:#5c4a7a}
+.card.mini{width:104px;height:146px;cursor:default}
+.card.mini .suit{font-size:30px}.card.mini .cname{font-size:14px;min-height:32px}.card.mini .ctext{font-size:12.5px}
+.card.back{background:repeating-linear-gradient(45deg,#173d55 0 10px,#102c3f 10px 20px);border-color:#d9b96a;color:#ffd98a;
+ display:flex;align-items:center;justify-content:center;font-size:44px}
+.controls{display:flex;gap:26px;align-items:center;margin:4px 0 2px}
+.energy{font-size:21px;color:#aee6f5;letter-spacing:1px}
+.deckinfo{font-size:15px;color:#bcd8dd}
+.end-wrap{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.end-wrap .big{font-size:76px;letter-spacing:8px}
+.win{color:#ffe29a;text-shadow:0 0 44px rgba(255,200,80,.65)}
+.loss{color:#b9c6d8;text-shadow:0 0 34px rgba(120,160,220,.5)}
+.score{font-size:21px;color:#e6dcc2;line-height:1.6}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.floaty{animation:floaty 3.2s ease-in-out infinite}
+@keyframes deal{from{transform:translateY(46px) rotate(4deg);opacity:0}to{transform:none;opacity:1}}
+.deal{animation:deal .45s ease both}
